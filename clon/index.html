@@ -1,19 +1,104 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
-    </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michisuji — Planificador de Transporte Público</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">MS</span>
+        <div>
+          <strong class="brand-name">MICHISUJI</strong>
+          <span class="brand-sub">Movilidad urbana clara</span>
+        </div>
+      </div>
+      <nav class="top-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-btn active" data-nav="buscar">Planificador</button>
+        <button type="button" class="nav-btn" data-nav="rutas">Rutas</button>
+        <button type="button" class="nav-btn" data-nav="detalle">Detalle</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- PANTALLA 1: BÚSQUEDA -->
+    <section id="pantalla-buscar" class="card screen">
+      <h1>¿A dónde vas hoy?</h1>
+      <p class="subtitle">Consulta rutas de transporte público sin publicidad ni distracciones.</p>
+
+      <form id="form-ruta" class="search-form">
+        <div class="field">
+          <label for="origen">Punto de partida</label>
+          <select id="origen" name="origen" required>
+            <option value="La Yaguara, Distrito Federal">La Yaguara, Distrito Federal</option>
+            <option value="La Paz">La Paz</option>
+            <option value="Plaza Venezuela">Plaza Venezuela</option>
+            <option value="Chacaíto">Chacaíto</option>
+          </select>
+        </div>
+
+        <button type="button" id="btn-invertir" class="btn-secondary" aria-label="Invertir origen y destino">
+          ⇅ Invertir puntos
+        </button>
+
+        <div class="field">
+          <label for="destino">Destino</label>
+          <select id="destino" name="destino" required>
+            <option value="Metro La Hoyada">Metro La Hoyada</option>
+            <option value="La Paz">La Paz</option>
+            <option value="Plaza Venezuela">Plaza Venezuela</option>
+            <option value="La Yaguara, Distrito Federal">La Yaguara, Distrito Federal</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="salida">Horario de salida</label>
+          <select id="salida" name="salida">
+            <option value="Salir ahora">Salir ahora</option>
+            <option value="En 15 minutos">En 15 minutos</option>
+            <option value="Hora pico (5:00 PM)">Hora pico (5:00 PM)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Buscar rutas disponibles</button>
+      </form>
+    </section>
+
+    <!-- PANTALLA 2: RESULTADOS / LÍNEAS -->
+    <section id="pantalla-rutas" class="card screen hidden" aria-live="polite">
+      <div class="screen-header">
+        <div>
+          <span class="tag" id="badge-horario">Salir ahora</span>
+          <h2 id="titulo-trayecto">La Yaguara → Metro La Hoyada</h2>
+        </div>
+        <button type="button" class="btn-secondary" data-nav="buscar">← Cambiar ruta</button>
+      </div>
+
+      <div id="lista-rutas" class="routes-list"></div>
+    </section>
+
+    <!-- PANTALLA 3: DETALLE DEL RECORRIDO -->
+    <section id="pantalla-detalle" class="card screen hidden">
+      <div class="screen-header">
+        <div>
+          <span class="tag" id="detalle-linea">Línea L1 / L2</span>
+          <h2 id="detalle-titulo">Detalle del recorrido</h2>
+        </div>
+        <button type="button" class="btn-secondary" data-nav="rutas">← Volver a rutas</button>
+      </div>
+
+      <div class="summary-strip" id="detalle-resumen"></div>
+      <ol class="timeline" id="detalle-paradas"></ol>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+
 </html>
