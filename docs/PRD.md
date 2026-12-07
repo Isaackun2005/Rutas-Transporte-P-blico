@@ -49,6 +49,54 @@ Cada funcionalidad del alcance será una carpeta en `src/`. Nómbralas en inglé
 | Rutas y paradas favoritas | `src/favorites` |
 | Alertas y reportes de servicio | `src/alerts` |
 
+### Modelo entidad-relación (H10.1)
+
+- lines (líneas o rutas principales de transporte)
+
+- routes (trayectos o variantes de una línea, con line_id como clave foránea)
+
+- stops (paradas físicas)
+
+- route_stops (tabla intermedia para la relación muchos a muchos entre routes y stops, con orden de parada y tiempo estimado)
+
+- schedules (horarios o salidas asociadas a routes)
+
+```mermaid
+erDiagram
+    LINES ||--o{ ROUTES : tiene
+    ROUTES }o--o{ STOPS : recorre
+    ROUTES ||--o{ SCHEDULES : programa
+
+    LINES {
+        int id PK
+        string code
+        string name
+    }
+    ROUTES {
+        int id PK
+        int line_id FK
+        string name
+        string direction
+    }
+    STOPS {
+        int id PK
+        string name
+        string zone
+    }
+    ROUTE_STOPS {
+        int route_id PK,FK
+        int stop_id PK,FK
+        int stop_order
+        int eta_minutes
+    }
+    SCHEDULES {
+        int id PK
+        int route_id FK
+        string departure_time
+        string day_type
+    }
+```
+
 ## 5. Fuera de alcance
 
 - Aplicación móvil nativa para iOS o Android (el proyecto es una aplicación web responsive).
