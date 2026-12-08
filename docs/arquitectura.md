@@ -64,13 +64,13 @@ Sin leer una línea de código se sabe que es un sistema de ventas. Con capas t�
 
 ## Cómo agregar una funcionalidad nueva
 
-1. Crea la carpeta: `src/sales/`.
-2. `sale.model.ts`: tipos y esquema Zod.
-3. Migración `db/migrations/00N_sales.sql` con sus tablas.
-4. `sale.repository.ts`: el SQL.
-5. `sale.routes.ts`: los endpoints. Móntalos en `src/app/create-app.ts`: `app.use('/api/sales', …)`.
-6. `sale.api.ts` y `sale.view.ts`: la pantalla. Arráncala en `src/app/web/main.ts`.
-7. Pruebas en `tests/integration/sales.api.test.ts`.
+1. Crea la carpeta: `src/<funcionalidad>/` (por ejemplo, `src/lines/`).
+2. `<entidad>.model.ts`: tipos y esquema Zod.
+3. Migración `db/migrations/00N_<tabla>.sql` con sus tablas.
+4. `<entidad>.repository.ts`: el SQL parametrizado.
+5. `<entidad>.routes.ts`: los endpoints. Móntalos en `src/app/create-app.ts`: `app.use('/api/<recurso>', ...)`.
+6. `<entidad>.api.ts` y `<entidad>.view.ts`: la pantalla. Arréncala en `src/app/web/main.ts`.
+7. Pruebas en `tests/integration/<recurso>.api.test.ts`.
 
 ## Diagrama
 
@@ -82,6 +82,8 @@ flowchart LR
   R --> P[funcionalidad/*.repository.ts]
   P -->|SQL parametrizado| D[(PostgreSQL)]
   R -. usa .-> S[shared/<br/>structures · algorithms · logger]
-```
 
-Actualiza esta sección con las funcionalidades de tu producto (historia H2.1).
+## Funcionalidades del producto (Rutas de Transporte Público)
+
+- **`lines/`**: gestión de líneas de transporte público (modelo, repositorio SQL, rutas REST `/api/lines` y cliente API).
+- **Próximas funcionalidades del dominio**: recorridos/rutas, paradas, horarios y consulta de viajes para usuarios.
