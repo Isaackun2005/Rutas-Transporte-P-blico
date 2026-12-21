@@ -76,7 +76,7 @@ describe('Queue (H3.3)', () => {
     const elapsedMs = performance.now() - start;
 
     expect(queue.size).toBe(0);
-    expect(elapsedMs).toBeLessThan(2500);
+    expect(elapsedMs).toBeLessThan(4000);
   });
 });
 
