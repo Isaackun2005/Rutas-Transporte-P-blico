@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { DoublyLinkedList } from '../../src/shared/structures/linked-list.js';
 import { Queue } from '../../src/shared/structures/queue.js';
+import { HashTable } from '../../src/shared/structures/hash-table.js';
 
 describe('DoublyLinkedList (H3.1)', () => {
   it('append y prepend agregan al final y al inicio', () => {
@@ -80,8 +81,64 @@ describe('Queue (H3.3)', () => {
 });
 
 describe('HashTable (H3.4)', () => {
-  it.todo('set y get guardan y recuperan por clave');
-  it.todo('resuelve colisiones sin perder datos');
-  it.todo('crece (rehash) al superar el factor de carga');
-  it.todo('busca en tiempo constante promedio con 10.000 claves');
+  it('set y get guardan y recuperan por clave', () => {
+    const table = new HashTable<string>();
+    table.set('L1', 'Propatria - Palo Verde');
+    table.set('L2', 'El Silencio - Zoológico');
+
+    expect(table.get('L1')).toBe('Propatria - Palo Verde');
+    expect(table.get('L2')).toBe('El Silencio - Zoológico');
+    expect(table.has('L1')).toBe(true);
+    expect(table.size).toBe(2);
+
+    table.set('L1', 'Actualizada');
+    expect(table.get('L1')).toBe('Actualizada');
+    expect(table.size).toBe(2);
+  });
+
+  it('resuelve colisiones sin perder datos', () => {
+    const table = new HashTable<string>(2);
+    table.set('a', 'valor-a');
+    table.set('b', 'valor-b');
+    table.set('c', 'valor-c');
+    table.set('d', 'valor-d');
+
+    expect(table.get('a')).toBe('valor-a');
+    expect(table.get('b')).toBe('valor-b');
+    expect(table.get('c')).toBe('valor-c');
+    expect(table.get('d')).toBe('valor-d');
+    expect(table.delete('b')).toBe(true);
+    expect(table.get('b')).toBeUndefined();
+    expect(table.get('c')).toBe('valor-c');
+  });
+
+  it('crece (rehash) al superar el factor de carga', () => {
+    const table = new HashTable<number>(4);
+    for (let i = 0; i < 20; i++) {
+      table.set(`clave-${i}`, i * 10);
+    }
+
+    expect(table.size).toBe(20);
+    for (let i = 0; i < 20; i++) {
+      expect(table.get(`clave-${i}`)).toBe(i * 10);
+    }
+  });
+
+  it('busca en tiempo constante promedio con 10.000 claves', () => {
+    const table = new HashTable<number>();
+    const total = 10_000;
+
+    for (let i = 0; i < total; i++) {
+      table.set(`ruta-${i}`, i);
+    }
+
+    const start = performance.now();
+    for (let i = 0; i < total; i++) {
+      expect(table.get(`ruta-${i}`)).toBe(i);
+    }
+    const elapsedMs = performance.now() - start;
+
+    expect(table.size).toBe(total);
+    expect(elapsedMs).toBeLessThan(2000);
+  });
 });
