@@ -28,11 +28,53 @@ export function bubbleSort<T>(items: readonly T[], compare: Compare<T>): T[] {
 }
 
 /** Historia H4.1 · Mergesort. O(n log n) y estable. Escríbelo a mano. */
-export function mergeSort<T>(_items: readonly T[], _compare: Compare<T>): T[] {
-  throw new Error('Pendiente: H4.1');
+export function mergeSort<T>(items: readonly T[], compare: Compare<T>): T[] {
+  if (items.length <= 1) {
+    return [...items];
+  }
+
+  const mid = Math.floor(items.length / 2);
+  const left = mergeSort(items.slice(0, mid), compare);
+  const right = mergeSort(items.slice(mid), compare);
+
+  const merged: T[] = [];
+  let i = 0;
+  let j = 0;
+
+  while (i < left.length && j < right.length) {
+    if (compare(left[i], right[j]) <= 0) {
+      merged.push(left[i++]);
+    } else {
+      merged.push(right[j++]);
+    }
+  }
+
+  while (i < left.length) merged.push(left[i++]);
+  while (j < right.length) merged.push(right[j++]);
+
+  return merged;
 }
 
-/** Historia H4.1 · Quicksort. O(n log n) en promedio. Escríbelo a mano. */
-export function quickSort<T>(_items: readonly T[], _compare: Compare<T>): T[] {
-  throw new Error('Pendiente: H4.1');
+export function quickSort<T>(items: readonly T[], compare: Compare<T>): T[] {
+  if (items.length <= 1) {
+    return [...items];
+  }
+
+  const pivot = items[Math.floor(items.length / 2)];
+  const less: T[] = [];
+  const equal: T[] = [];
+  const greater: T[] = [];
+
+  for (const item of items) {
+    const cmp = compare(item, pivot);
+    if (cmp < 0) less.push(item);
+    else if (cmp > 0) greater.push(item);
+    else equal.push(item);
+  }
+
+  return [
+    ...quickSort(less, compare),
+    ...equal,
+    ...quickSort(greater, compare),
+  ];
 }
