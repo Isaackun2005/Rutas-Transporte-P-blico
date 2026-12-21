@@ -2,7 +2,7 @@
 // Cuando implementes cada una, reemplaza `it.todo` por pruebas reales.
 // Criterio de H8.1: al menos 20 pruebas unitarias en verde al final del semestre.
 import { describe, expect, it } from 'vitest';
-import { DoublyLinkedList } from '../../src/shared/structures/linked-list';
+import { DoublyLinkedList } from '../../src/shared/structures/linked-list.js';
 
 describe('DoublyLinkedList (H3.1)', () => {
   it('append y prepend agregan al final y al inicio', () => {
